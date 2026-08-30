@@ -1,0 +1,19 @@
+Documentation licence
+=====================
+
+The written documentation in this repository (the build guide, assembly
+instructions, README, and any accompanying text or photographs) is licensed
+under the Creative Commons Attribution-ShareAlike 4.0 International licence.
+
+SPDX-License-Identifier: CC-BY-SA-4.0
+
+Full legal text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+The hardware design itself (CAD files, drawings, and the bill of materials) is
+licensed separately under the CERN Open Hardware Licence Version 2 - Strongly
+Reciprocal. See the LICENSE file.
+
+In plain terms: you may build this frame, change it, and share it, including
+for commercial purposes. If you distribute a modified design or modified
+documentation, you must release your changes under the same terms and credit
+the original.
