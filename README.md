@@ -37,4 +37,8 @@ Kingsway Fencing Academy, Vancouver, British Columbia. The first frame is built 
 
 ## Licence
 
-To be set before the first release. The likely choice is CERN-OHL-S for the hardware design and CC BY-SA 4.0 for the documentation.
+The hardware design, meaning the CAD files, drawings, and bill of materials, is under the **CERN Open Hardware Licence Version 2, Strongly Reciprocal** (`CERN-OHL-S-2.0`). See [LICENSE](LICENSE).
+
+The documentation, meaning the build guide and everything written here, is under **Creative Commons Attribution-ShareAlike 4.0** (`CC-BY-SA-4.0`). See [LICENSE-DOCS](LICENSE-DOCS).
+
+In plain terms: build it, change it, share it, sell it if you want. If you distribute a modified version you have to publish your changes under the same terms and credit the original. Nobody gets to take this design closed.
