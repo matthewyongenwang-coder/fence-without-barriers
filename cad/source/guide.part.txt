@@ -1,0 +1,30 @@
+partdown 2
+part "Side guide" {
+  material "Birch plywood" (density: 0.00068 g/mm3, modulus: 6500 MPa, yield: 25 MPa, ultimate: 45 MPa)
+  color "#e6d3ac"
+  made by saw then drill then grind
+  or made by cnc_router
+
+  param length: length = 270 in 240..300 "Length"
+  param thick: length = 18 in 15..19 "Plywood thickness"
+  param pitch: length = 20 in 20..20 "Hole step"
+  // why: the holes are 18 mm from one long edge and 28 mm from the other. So turning the guide end for end moves it by half a step, 10 mm
+  let width = 18 + 4 * pitch + 28
+
+  // Offcut of the deck sheet. The rear tire rests against its x = 0 edge, or against the other one when it is turned round
+  sketch plan on xy { outline = rect(width, length, center: [width / 2, 0], corner: 10) }
+  body = extrude(plan, thick)
+
+  // Two rows of five holes
+  // why: round holes and not slots, so that a bolt locks the guide in place even if it works loose
+  row_near = hole(body.top, at: row(from: [18, -90], to: [18 + 4 * pitch, -90], count: 5), d: 10)
+  row_far = hole(body.top, at: row(from: [18, 90], to: [18 + 4 * pitch, 90], count: 5), d: 10)
+
+  // Round top edge
+  soft_edge = fillet(edges(body.top, body.sides), 3)
+
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_middle = place(origin: [width / 2, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_front = place(origin: [width / 2, 119, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_back = place(origin: [width / 2, -119, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

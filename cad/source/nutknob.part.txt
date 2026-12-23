@@ -1,0 +1,27 @@
+partdown 2
+part "Star nut" {
+  material "PA12"
+  color "#ff6a13"
+  bought
+  // why: the hole goes right through, so that the bolt can't hit the bottom before the nut clamps
+  designation "Star knob nut, M8 through hole, 32 mm head or bigger"
+  or made by print, material "PETG"
+
+  param head_d: length = 32 in 32..50 "Head"
+
+  // The head that you turn, with round lobes
+  sketch head_plan on xy(9) {
+    disc = circle(d: head_d - 3)
+    dents = spin(circle(d: 8, center: [head_d / 2 + 2, 0]), count: 6)
+    star = round(disc - dents, 2)
+  }
+  head = extrude(head_plan, 15)
+  soft_top = fillet(edges(head.top, head.sides), 2)
+  sketch neck_plan on xy { neck_disc = circle(d: 20) }
+  neck = extrude(neck_plan, 9)
+
+  // The M8 thread
+  thread_hole = hole(neck.bottom, at: [0, 0], thread: "M8")
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

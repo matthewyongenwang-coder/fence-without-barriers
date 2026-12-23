@@ -1,0 +1,43 @@
+partdown 2
+part "Center bar half" {
+  // why: 6063-T5 is what most shops sell, and this shape is 1.8 kg per metre. Buy one at least that heavy. A lighter bar has less metal and is weaker. 110 MPa is its minimum yield, not the usual 145, so that a weaker batch is allowed for
+  material "6063-T5 aluminum" (density: 0.0027 g/mm3, modulus: 68900 MPa, yield: 110 MPa)
+  color "#c9ced3"
+  made by saw then drill
+  or made by saw then drill, material "6061-T6"
+
+  // why: a whole 1000 mm length as sold, so the bar needs no cutting
+  param length: length = 1000 in 980..1000 "Length"
+  param size: length = 40 in 39..41 "Extrusion size"
+  param hole_step: length = 25 in 20..25 "Step between distances"
+
+  // The usual 40 x 40 T-slot shape: a slot in each side, a middle core with a bore, and hollow corners
+  // rough: drawn from typical light 40 series sizes. Yours can differ a little, so check that the slots are 8 mm wide
+  sketch profile on yz {
+    square = rect(size, size, corner: 3)
+    slot_top = polygon([[-4.1, 20.1], [-4.1, 15.5], [-10.2, 15.5], [-10.2, 11.7], [-6.2, 7.75], [6.2, 7.75], [10.2, 11.7], [10.2, 15.5], [4.1, 15.5], [4.1, 20.1]], corner: [0.2, 0.5, 1, 1, 1, 1, 1, 1, 0.5, 0.2])
+    bore = circle(d: 6.8)
+    corner_hollow = rect(6.4, 6.4, center: [15.1, 15.1], corner: 1)
+    section = square - spin(slot_top, count: 4) - bore - spin(corner_hollow, count: 4)
+  }
+  body = extrude(profile, length)
+
+  // Two holes for the bolts that hold it on the deck
+  // why: drilled down the middle of the slot, which keeps the drill bit from wandering
+  frame upper = place(origin: [0, 0, size / 2], z: [0, 0, 1], x: [1, 0, 0])
+  deck_holes = hole(upper, at: [[25, 0], [225, 0]], d: 8.5)
+
+  // The holes that set the fencing distance: four numbered, close together, and four lettered, further out
+  // why: a number and a letter give 16 distances from only 8 holes. Both halves are the same, so the same two labels line up twice, for two bolts
+  frame side = place(origin: [0, -size / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+  number_holes = hole(side, at: row(from: [425, 0], to: [425 + 3 * hole_step, 0], count: 4), d: 8.5)
+  letter_holes = hole(side, at: row(from: [625, 0], to: [625 + 12 * hole_step, 0], count: 4), d: 8.5)
+
+  frame seat = place(origin: [25, 0, -size / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolts = axis(deck_holes, at: body.top.near([50, 15, size / 2]))
+  frame foot_under = place(origin: [755, 0, -size / 2], z: [0, 0, -1], x: [1, 0, 0])
+  frame deck_end = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame far_end = place(origin: [length, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame pad_top = place(origin: [125, 0, size / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

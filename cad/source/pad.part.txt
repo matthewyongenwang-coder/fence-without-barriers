@@ -1,0 +1,20 @@
+partdown 2
+part "Foot pad" {
+  material "Recycled rubber" (density: 0.0011 g/mm3)
+  color "#5d6166"
+  made by cut
+
+  param length: length = 90 in 60..100 "Length"
+  param width: length = 38 in 34..38 "Width"
+  param thick: length = 10 in 8..12 "Thickness"
+
+  // Offcut of the rubber strip, with a hole that clears the bolt head
+  sketch plan on xy {
+    outline = rect(length, width, center: [30 - length / 2, 0], corner: 5)
+    clearance_hole = circle(d: 26)
+    pad = outline - clearance_hole
+  }
+  body = extrude(plan, thick)
+
+  frame seat = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

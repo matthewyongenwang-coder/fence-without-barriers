@@ -1,0 +1,33 @@
+partdown 2
+part "Wheel strap" {
+  material "Polyester webbing" (density: 0.00085 g/mm3)
+  color "#ff6a13"
+  bought
+  // why: the label must show the working load. A loop with no hooks, because a hook can jump off when a strap goes slack
+  designation "Endless loop ratchet strap (no hooks), 25 mm (1 in) wide, 3 m (10 ft) or longer, 227 kg (500 lb) working load"
+
+  // How far apart its two slots are
+  param span: length = 300 in 120..320 "Distance between slots"
+
+  // The loop as it lies when no chair is on: through both slots and flat on the deck
+  // rough: in use it goes up over a tube of the chair. Loose tail left out
+  sketch side_view on yz {
+    outside = rect(span + 2, 34, center: [0, 25], corner: 1.9)
+    inside = rect(span - 2, 30, center: [0, 25])
+    loop = outside - inside
+  }
+  loop = extrude(side_view, 25, both: true)
+
+  // The ratchet
+  // rough: a plain block with a closed handle
+  let middle = 60 - span / 2 + 12
+  sketch ratchet_view on yz {
+    base = rect(95, 16, center: [middle, 50], corner: 4)
+    handle = rect(70, 8, center: [middle - 4, 59], corner: 3)
+    shape = base + handle
+  }
+  ratchet = extrude(ratchet_view, 40, both: true)
+  color ratchet "#8a9096"
+
+  frame base = place(origin: [0, 0, 40], z: [0, 0, 1], x: [1, 0, 0])
+}

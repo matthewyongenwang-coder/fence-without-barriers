@@ -1,0 +1,195 @@
+partdown 2
+assembly "Platform" {
+  param chair_width: length = 640 in 560..720 "Chair width at the floor"
+  // 1 moves the bar to the other front corner
+  param left_handed: count = 0 in 0..1 "Left-handed fencer"
+  // The two bar halves lie side by side. This picks the side that touches the other half
+  param outer_face: count = 0 in 0..1 "Join on the outer side"
+  param number_hole: count = 0 in 0..3 "Numbered hole used, less 1"
+  param letter_hole: count = 2 in 0..3 "Lettered hole used, A is 0"
+  param cover_layer: count = 0 in 0..1 "Which foam cover is on top"
+
+  // why: 19.5 degrees and not 20, and starting close to the wheel stop, because the sideways step between the two halves turns the line between the stops a little. The chair then stays within 110 +/- 5 at every distance and for either hand, with room for hand drilling
+  let lean = 19.5 deg
+  let hand = 1 - 2 * left_handed
+  let ux = hand * cos(lean)
+  let uy = sin(lean)
+  let vx = 0 - hand * sin(lean)
+  let vy = cos(lean)
+  // Where the middle of the bar starts
+  let sx = hand * 232
+  let sy = 61
+  let side = 2 * outer_face - 1
+  let number_at = 425 + 25 * number_hole
+  let letter_at = 625 + 100 * letter_hole
+
+  // The side guides: the smallest gap that still fits the chair, in steps of 10 mm
+  let steps = floor((726 - chair_width) / 10)
+  let right_step = ceil(steps / 2)
+  let left_step = floor(steps / 2)
+  let right_turned = right_step - 2 * floor(right_step / 2)
+  let left_turned = left_step - 2 * floor(left_step / 2)
+  let right_edge = 363 - 10 * right_step
+  let left_edge = 363 - 10 * left_step
+
+  use deck = part("deck.part")
+  use strip_a = part("strip.part", width: 56)
+  use strip_b = part("strip.part", width: 56)
+  use strip_c = part("strip.part", width: 56)
+  use strip_d = part("strip.part", width: 56)
+  use ramp = part("ramp.part")
+  use ramp_strip = part("rampstrip.part")
+  use ramp_rubber = part("strip.part", length: 880, width: 40)
+  use ramp_plate_a = part("link.part")
+  use ramp_plate_b = part("link.part")
+  use ramp_plate_c = part("link.part")
+  use ramp_plate_d = part("link.part")
+  use stop = part("stop.part")
+  use stop_nuts = part("teenut.part", copies: 4)
+  use washers_stop = part("washer.part", copies: 4)
+  use bolts_stop = part("bolt.part", length: 70, copies: 4)
+  use stop_pad = part("stoppad.part")
+  use bar = part("bar.part")
+  use nuts_bar_right = part("teenut.part", copies: 2)
+  use nuts_bar_left = part("teenut.part", copies: 2)
+  use washers_bar = part("washer.part", copies: 2)
+  use bolts_bar = part("bolt.part", length: 70, copies: 2)
+  use bar_pad = part("barpad.part")
+  use cap_a = part("cap.part")
+  use cap_b = part("cap.part")
+  use foot = part("foot.part")
+  use foot_pad = part("pad.part")
+  use foot_nut = part("tnut.part")
+  use foot_washer = part("washer.part")
+  use foot_bolt = part("bolt.part", length: 40)
+  use cover = part("cover.part", layer: cover_layer)
+  use band_a = part("band.part", layer: cover_layer)
+  use band_b = part("band.part", layer: cover_layer)
+  use guide_right = part("guide.part")
+  use guide_left = part("guide.part")
+  use nuts_guide_right = part("teenut.part", copies: 2)
+  use nuts_guide_left = part("teenut.part", copies: 2)
+  use washers_guide_right = part("washer.part", copies: 2)
+  use washers_guide_left = part("washer.part", copies: 2)
+  use bolts_guide_right = part("bolt.part", length: 50, copies: 2)
+  use bolts_guide_left = part("bolt.part", length: 50, copies: 2)
+  use guide_right_pad_middle = part("foam.part", length: 106, width: 148)
+  use guide_right_pad_front = part("foam.part", length: 106, width: 32)
+  use guide_right_pad_back = part("foam.part", length: 106, width: 32)
+  use guide_left_pad_middle = part("foam.part", length: 106, width: 148)
+  use guide_left_pad_front = part("foam.part", length: 106, width: 32)
+  use guide_left_pad_back = part("foam.part", length: 106, width: 32)
+  use strap_axle_right = part("strap.part")
+  use strap_axle_left = part("strap.part")
+  use strap_middle = part("strap.part")
+  use strap_front_right = part("strap.part", span: 140)
+  use strap_front_left = part("strap.part", span: 140)
+
+  // Rubber strips run front to back, clear of every strap and nut
+  frame strip_a_at = place(origin: [-427, -390, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint strip_a_joint = fixed(strip_a_at, strip_a.foot, same_way: true)
+  frame strip_b_at = place(origin: [-90, -390, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint strip_b_joint = fixed(strip_b_at, strip_b.foot, same_way: true)
+  frame strip_c_at = place(origin: [90, -390, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint strip_c_joint = fixed(strip_c_at, strip_c.foot, same_way: true)
+  frame strip_d_at = place(origin: [427, -390, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint strip_d_joint = fixed(strip_d_at, strip_d.foot, same_way: true)
+
+  // The ramp behind the deck, on a wood strip and a rubber strip, screwed to the deck by four steel plates
+  // why: the plates are outside the paths of the wheels, and the rubber grips the floor
+  frame ramp_at = place(origin: [0, -900, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint ramp_joint = fixed(ramp_at, ramp.seat, same_way: true)
+  frame ramp_strip_at = place(origin: [0, -956.5, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint ramp_strip_joint = fixed(ramp_strip_at, ramp_strip.seat, same_way: true)
+  frame ramp_rubber_at = place(origin: [0, -1073, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint ramp_rubber_joint = fixed(ramp_rubber_at, ramp_rubber.foot, same_way: true)
+  frame ramp_plate_a_at = place(origin: [-405, -900, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint ramp_plate_a_joint = fixed(ramp_plate_a_at, ramp_plate_a.seat, same_way: true)
+  frame ramp_plate_b_at = place(origin: [-90, -900, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint ramp_plate_b_joint = fixed(ramp_plate_b_at, ramp_plate_b.seat, same_way: true)
+  frame ramp_plate_c_at = place(origin: [90, -900, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint ramp_plate_c_joint = fixed(ramp_plate_c_at, ramp_plate_c.seat, same_way: true)
+  frame ramp_plate_d_at = place(origin: [405, -900, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint ramp_plate_d_joint = fixed(ramp_plate_d_at, ramp_plate_d.seat, same_way: true)
+
+  // Front wheel stop, bolted from below into tee nuts in its top
+  frame stop_at = place(origin: [0, 18, 40], z: [0, 0, 1], x: [1, 0, 0])
+  joint stop_joint = fixed(stop_at, stop.seat, same_way: true)
+  joint stop_nut_joint = fixed(stop.nuts, stop_nuts.seat)
+  joint stop_washer_joint = fixed(deck.stop_under, washers_stop.under)
+  joint stop_bolt_joint = fixed(washers_stop.over, bolts_stop.seat)
+  joint stop_pad_joint = fixed(stop.pad_top, stop_pad.seat, same_way: true)
+
+  // Center bar half, on the right or left front corner
+  // why: bolts right through the metal, not nuts gripping a slot, so that the bar can't slide and change the distance
+  frame bar_at = place(origin: [sx + 25 * ux, sy + 25 * uy, 40], z: [0, 0, 1], x: [ux, uy, 0])
+  joint bar_joint = fixed(bar_at, bar.seat, same_way: true)
+  joint bar_nut_right_joint = fixed(deck.bar_right_under, nuts_bar_right.seat)
+  joint bar_nut_left_joint = fixed(deck.bar_left_under, nuts_bar_left.seat)
+  joint bar_washer_joint = fixed(bar.bolts, washers_bar.under)
+  joint bar_bolt_joint = fixed(washers_bar.over, bolts_bar.seat)
+  joint bar_pad_joint = fixed(bar.pad_top, bar_pad.seat, same_way: true)
+  joint cap_a_joint = fixed(bar.deck_end, cap_a.seat, same_way: true)
+  joint cap_b_joint = fixed(bar.far_end, cap_b.seat, same_way: true)
+
+  // The bar's foot
+  // why: it takes a person's weight to the floor when they step on the bar, and it helps stop the platform from tipping over sideways
+  joint foot_joint = fixed(bar.foot_under, foot.seat)
+  joint foot_nut_joint = fixed(bar.foot_under, foot_nut.seat, same_way: true)
+  joint foot_pad_joint = fixed(foot.under, foot_pad.seat)
+  joint foot_washer_joint = fixed(foot.under, foot_washer.under)
+  joint foot_bolt_joint = fixed(foot_washer.over, foot_bolt.seat)
+
+  // The loose foam cover and its two straps, over the middle of both bar halves
+  frame cover_at = place(origin: [sx + 245 * ux + 20 * side * vx, sy + 245 * uy + 20 * side * vy, 60], z: [0, 0, 1], x: [ux, uy, 0])
+  joint cover_joint = fixed(cover_at, cover.seat, same_way: true)
+  frame band_a_at = place(origin: [sx + 300 * ux + 20 * side * vx, sy + 300 * uy + 20 * side * vy, 60], z: [0, 0, 1], x: [ux, uy, 0])
+  joint band_a_joint = fixed(band_a_at, band_a.seat, same_way: true)
+  frame band_b_at = place(origin: [sx + 900 * ux + 20 * side * vx, sy + 900 * uy + 20 * side * vy, 60], z: [0, 0, 1], x: [ux, uy, 0])
+  joint band_b_joint = fixed(band_b_at, band_b.seat, same_way: true)
+
+  // Side guides, bolted through the holes that suit the chair. Every second step has the guide turned end for end
+  frame guide_right_at = place(origin: [right_edge + 126 * right_turned, -445, 40], z: [0, 0, 1], x: [1 - 2 * right_turned, 0, 0])
+  joint guide_right_joint = fixed(guide_right_at, guide_right.corner, same_way: true)
+  frame guide_left_at = place(origin: [0 - left_edge - 126 * left_turned, -445, 40], z: [0, 0, 1], x: [2 * left_turned - 1, 0, 0])
+  joint guide_left_joint = fixed(guide_left_at, guide_left.corner, same_way: true)
+  joint guide_nut_right_joint = fixed(deck.guide_right_under, nuts_guide_right.seat)
+  joint guide_washer_right_joint = fixed(deck.guide_right_over, washers_guide_right.under, offset_a: place(origin: [0, 0, 18], z: [0, 0, 1]))
+  joint guide_bolt_right_joint = fixed(washers_guide_right.over, bolts_guide_right.seat)
+  joint guide_right_pad_middle_joint = fixed(guide_right.pad_middle, guide_right_pad_middle.seat, same_way: true)
+  joint guide_right_pad_front_joint = fixed(guide_right.pad_front, guide_right_pad_front.seat, same_way: true)
+  joint guide_right_pad_back_joint = fixed(guide_right.pad_back, guide_right_pad_back.seat, same_way: true)
+  joint guide_nut_left_joint = fixed(deck.guide_left_under, nuts_guide_left.seat)
+  joint guide_washer_left_joint = fixed(deck.guide_left_over, washers_guide_left.under, offset_a: place(origin: [0, 0, 18], z: [0, 0, 1]))
+  joint guide_bolt_left_joint = fixed(washers_guide_left.over, bolts_guide_left.seat)
+  joint guide_left_pad_middle_joint = fixed(guide_left.pad_middle, guide_left_pad_middle.seat, same_way: true)
+  joint guide_left_pad_front_joint = fixed(guide_left.pad_front, guide_left_pad_front.seat, same_way: true)
+  joint guide_left_pad_back_joint = fixed(guide_left.pad_back, guide_left_pad_back.seat, same_way: true)
+
+  // Straps. Beside each rear wheel one goes over the chair's axle tube, with a backup in the middle. In front one goes over each side tube of the chair, just behind the small wheel
+  frame strap_axle_right_at = place(origin: [246, -445, 40], z: [0, 0, 1], x: [1, 0, 0])
+  joint strap_axle_right_joint = fixed(strap_axle_right_at, strap_axle_right.base, same_way: true)
+  frame strap_axle_left_at = place(origin: [-246, -445, 40], z: [0, 0, 1], x: [1, 0, 0])
+  joint strap_axle_left_joint = fixed(strap_axle_left_at, strap_axle_left.base, same_way: true)
+  frame strap_middle_at = place(origin: [0, -445, 40], z: [0, 0, 1], x: [1, 0, 0])
+  joint strap_middle_joint = fixed(strap_middle_at, strap_middle.base, same_way: true)
+  frame strap_front_right_at = place(origin: [210, -150, 40], z: [0, 0, 1], x: [0, 1, 0])
+  joint strap_front_right_joint = fixed(strap_front_right_at, strap_front_right.base, same_way: true)
+  frame strap_front_left_at = place(origin: [-210, -150, 40], z: [0, 0, 1], x: [0, -1, 0])
+  joint strap_front_left_joint = fixed(strap_front_left_at, strap_front_left.base, same_way: true)
+
+  // Where the other half of the bar meets this one, and where the two distance bolts go
+  frame link = place(origin: [sx + 625 * ux + 20 * side * vx, sy + 625 * uy + 20 * side * vy, 60], z: [ux, uy, 0], x: [0, 0, 1])
+  frame mate = place(origin: [sx + 625 * ux + 20 * side * vx, sy + 625 * uy + 20 * side * vy, 60], z: [0 - ux, 0 - uy, 0], x: [0, 0, 1])
+  frame bolt_a = place(origin: [sx + number_at * ux + 20 * vx, sy + number_at * uy + 20 * vy, 60], z: [vx, vy, 0], x: [0, 0, 1])
+  frame bolt_b = place(origin: [sx + letter_at * ux + 20 * vx, sy + letter_at * uy + 20 * vy, 60], z: [vx, vy, 0], x: [0, 0, 1])
+  frame nut_a = place(origin: [sx + number_at * ux - 60 * vx, sy + number_at * uy - 60 * vy, 60], z: [0 - vx, 0 - vy, 0], x: [0, 0, 1])
+  frame nut_b = place(origin: [sx + letter_at * ux - 60 * vx, sy + letter_at * uy - 60 * vy, 60], z: [0 - vx, 0 - vy, 0], x: [0, 0, 1])
+
+  fit bar_right_threads = threaded(bolts_bar, nuts_bar_right)
+  fit bar_left_threads = threaded(bolts_bar, nuts_bar_left)
+  fit stop_threads = threaded(bolts_stop, stop_nuts)
+  fit foot_threads = threaded(foot_bolt, foot_nut)
+  fit guide_right_threads = threaded(bolts_guide_right, nuts_guide_right)
+  fit guide_left_threads = threaded(bolts_guide_left, nuts_guide_left)
+}

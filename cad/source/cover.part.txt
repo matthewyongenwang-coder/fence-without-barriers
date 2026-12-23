@@ -1,0 +1,28 @@
+partdown 2
+part "Bar cover" {
+  material "Foam" (density: 0.0001 g/mm3)
+  color "#5d6166"
+  made by cut
+
+  param length: length = 755 in 700..760 "Length"
+  param thick: length = 25 in 12..26 "Foam thickness"
+  // 1 is the cover that lies on top of the other one
+  param layer: count = 0 in 0..1 "Which layer"
+  // What to cut from the mat
+  let flat_width = 440
+
+  // A loose piece of the exercise mat, draped over both bar halves, the bolts and the star nuts
+  // why: one on each half, and they overlap, so the bar is covered at every distance
+  // rough: drawn with square bends. The real one sags onto the bar
+  let half = 72 + 28 * layer
+  // why: high enough to pass over the pad on the other half when the platforms are close
+  let top = 46 + 28 * layer
+  sketch section on yz {
+    outside = polygon([[-half - thick, -19], [-half - thick, top + thick], [half + thick, top + thick], [half + thick, -19]], corner: [0.5, 20, 20, 0.5])
+    inside = rect(2 * half, top + 21, center: [0, (top - 21) / 2])
+    drape = outside - inside
+  }
+  body = extrude(section, length)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

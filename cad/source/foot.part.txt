@@ -1,0 +1,21 @@
+partdown 2
+part "Bar foot" {
+  material "Birch plywood" (density: 0.00068 g/mm3, modulus: 6500 MPa, yield: 25 MPa, ultimate: 45 MPa)
+  color "#e6d3ac"
+  made by saw then drill then grind
+
+  param length: length = 90 in 60..100 "Length"
+  // why: long, so that its pad squashes less and the bolt head stays off the floor
+  param width: length = 38 in 34..38 "Width"
+  param thick: length = 30 in 28..32 "Thickness"
+
+  // why: it is two offcuts, 18 and 12 mm, glued like the deck, so with its rubber pad it is exactly as high as the deck, and the bar rests on the floor when someone steps on it
+  sketch plan on xy { outline = rect(length, width, center: [30 - length / 2, 0], corner: 5) }
+  body = extrude(plan, thick)
+
+  // The bolt goes up through it into the bar's lower slot
+  bolt_hole = hole(body.top, at: [0, 0], d: 8.5)
+
+  frame seat = axis(bolt_hole, at: body.top)
+  frame under = axis(bolt_hole, at: body.bottom)
+}

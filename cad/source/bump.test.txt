@@ -1,0 +1,72 @@
+{
+ "title": "Rolling into the stop",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 2,
+ "body": "one.stop",
+ "dependsOn": [
+  "one.deck",
+  "one.bolts_stop[0]"
+ ],
+ "partMaterial": "Birch plywood",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 3997480588,
+  "yieldWhenRun": 25,
+  "others": "dax2id82166136261:3iv3f,3yi3h,4iv5w,78has,8zznx,bb17z,cie9w,dy1x3,fqvky,fufco,js75e,kld5e,kroi0,ln949,my38c,p1bpw,q7pe1,skaq5 dibwm qqyiq 0.743 476000 769.3 828 232.4 1.4,tp2r7 gyww0 g3ugu 41.1 62500000 1027.3 827.8 232.8 -15,wswcj,x6cjd,yvlsk",
+  "touchedWhenRun": [1,1,0,0],
+  "ranOn": "dax2id82166136261z 2155582051 3522757419 [0,0,1] 1959447641 1"
+ },
+ "partBox": [
+  [-253,-18,0],
+  [253,18,36]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "allowances": [
+  {
+   "name": "damp or knots",
+   "strength": 0.8,
+   "stiffness": 0.9
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Bolts",
+   "faces": [
+    "bolt_holes hole [0,0,-1] from [-235,-5,0] to [-225,5,36] 0t7z-lbb2-314-ahfh-9ryu-@yy46",
+    "bolt_holes hole [0,0,-1] from [-175,-5,0] to [-165,5,36] 0t7z-r8c9-314-walu-9ryu-@19yl",
+    "bolt_holes hole [0,0,-1] from [165,-5,0] to [175,5,36] 0t7z-em1k-314-2u6l-ahfh-@vfiw",
+    "bolt_holes hole [0,0,-1] from [225,-5,0] to [235,5,36] 0t7z-xpmj-314-9ryu-ahfh-@dspb"
+   ]
+  },
+  {
+   "name": "Deck",
+   "faces": [
+    "body flat [0,0,-1] from [-253,-18,0] to [253,18,0] 0t7z-lpm3-98-@rkz7"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Left wheel",
+   "faces": [
+    "body flat [0,-1,0] from [-250,-18,0] to [250,-18,33] 0t7z-lpm3-100-@zhq0"
+   ],
+   "spot": [-230,-18,30],
+   "newtons": [0,1000,0],
+   "supports": false
+  },
+  {
+   "name": "Right wheel",
+   "faces": [
+    "body flat [0,-1,0] from [-250,-18,0] to [250,-18,33] 0t7z-lpm3-100-@zhq0"
+   ],
+   "spot": [230,-18,30],
+   "newtons": [0,1000,0],
+   "supports": false
+  }
+ ]
+}

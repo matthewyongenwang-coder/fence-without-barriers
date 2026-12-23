@@ -1,0 +1,20 @@
+partdown 2
+part "Hex bolt" {
+  material "Class 8.8 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 640 MPa, ultimate: 800 MPa)
+  color "#a9afb5"
+  bought
+  designation "M8 x {length}, class 8.8 or A2-70 stainless"
+
+  param length: length = 60 in 25..120 "Length"
+
+  // Hex head
+  sketch head_plan on xy { hex = ngon(6, across: 13) }
+  head = extrude(head_plan, 5.3)
+  soft_head = chamfer(edges(head.top, head.sides), 0.8)
+
+  // M8 shank
+  sketch shank_plan on head.bottom { rod = circle(d: 8) }
+  shank = extrude(shank_plan, length)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

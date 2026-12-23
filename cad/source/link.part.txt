@@ -1,0 +1,14 @@
+partdown 2
+part "Joining plate" {
+  material "1018 steel"
+  color "#a9afb5"
+  bought
+  designation "Flat mending plate, 100 mm (4 in) long, with countersunk holes"
+
+  // Joins the ramp to the deck. Its screws keep the ramp from sliding away
+  // rough: drawn lying on both, with no screws or holes
+  sketch side_view on yz { strip = polygon([[50, 40], [50, 42], [-1, 42], [-50, 37.5], [-50, 35.5], [-1, 40]]) }
+  body = extrude(side_view, 16, both: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

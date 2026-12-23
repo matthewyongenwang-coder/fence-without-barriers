@@ -1,0 +1,18 @@
+partdown 2
+part "Ramp support strip" {
+  material "Birch plywood" (density: 0.00068 g/mm3, modulus: 6500 MPa, yield: 25 MPa, ultimate: 45 MPa)
+  color "#e6d3ac"
+  made by saw then grind
+
+  param length: length = 880 in 800..880 "Length"
+  param width: length = 25 in 22..30 "Width"
+  param thick: length = 24 in 15..28 "Thickness"
+
+  // Laid flat under the ramp, near its high side. It is two offcuts of the 12 mm sheet glued together
+  // The top is planed to the slope of the ramp
+  // why: so that the ramp lies on the whole strip and not only on its edge
+  sketch side_view on yz { block = polygon([[width / 2, 0], [width / 2, thick], [-width / 2, thick - width * 28 / 299], [-width / 2, 0]]) }
+  body = extrude(side_view, length, both: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Foam pad" {
+  material "Foam" (density: 0.0001 g/mm3)
+  color "#5d6166"
+  made by cut
+
+  param length: length = 150 in 20..600 "Length"
+  param width: length = 100 in 30..160 "Width"
+  // why: thicker than a bolt head and washer, which are 7.3 mm, so the heads sit well below the foam
+  param thick: length = 25 in 12..26 "Foam thickness"
+
+  // Plain rectangle from a 25 mm (1 in) exercise mat, glued on with contact cement
+  sketch plan on xy { outline = rect(length, width, corner: 4) }
+  body = extrude(plan, thick)
+  soft_edge = fillet(edges(body.top, body.sides), 6)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

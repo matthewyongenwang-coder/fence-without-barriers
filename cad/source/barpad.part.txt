@@ -1,0 +1,20 @@
+partdown 2
+part "Bar pad" {
+  material "Foam" (density: 0.0001 g/mm3)
+  color "#5d6166"
+  made by cut
+
+  // why: thicker than a bolt head and washer, which are 7.3 mm, so the heads sit well below the foam
+  param thick: length = 25 in 12..26 "Foam thickness"
+
+  // Covers the part of the bar that lies on the deck. The holes let a wrench reach the two bolts
+  sketch plan on xy {
+    outline = rect(240, 40, corner: 4)
+    holes = circle(d: 27, center: [-100, 0]) + circle(d: 27, center: [100, 0])
+    pad = outline - holes
+  }
+  body = extrude(plan, thick)
+  soft_edge = fillet(edges(body.top, body.side(outline)), 6)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

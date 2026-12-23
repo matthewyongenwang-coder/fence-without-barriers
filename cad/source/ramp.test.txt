@@ -1,0 +1,84 @@
+{
+ "title": "Rolling up the ramp",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 4,
+ "body": "one.ramp",
+ "dependsOn": [
+  "one.ramp_strip",
+  "one.ramp_rubber",
+  "one.deck"
+ ],
+ "partMaterial": "Birch plywood",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 3997480588,
+  "yieldWhenRun": 25,
+  "others": "dax2id82166136261:3iv3f,3yi3h,4iv5w,78has,8zznx,bb17z,cie9w,dy1x3,fqvky,fufco 61nwc lxkgn 0.683 1060000 1463.8 827.8 1150.8 12,js75e,kld5e,kroi0,ln949,my38c 28l9r c92se 5.6 5090000 1164.5 827.8 1150.8 5,p1bpw,q7pe1,skaq5,tp2r7 ji3s6 rv3oq 41.1 62500000 1027.3 827.8 1150.8 25,wswcj,x6cjd,yvlsk",
+  "touchedWhenRun": [1,1,0,0,0],
+  "ranOn": "dax2id82166136261z 302775860 3522757419 [0,0,1] 577265789 1"
+ },
+ "partBox": [
+  [-440,-300,0],
+  [440,-1,40]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "allowances": [
+  {
+   "name": "damp or knots",
+   "strength": 0.8,
+   "stiffness": 0.9
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Wood strip, screwed",
+   "faces": [
+    "board flat [0,0.09,-1] from [-440,-300,0] to [440,-1,28] 0t7z-lpm3-100-@75qe"
+   ],
+   "between": {
+    "y": [-69,-44]
+   }
+  },
+  {
+   "name": "Rubber strip",
+   "faces": [
+    "board flat [0,0.09,-1] from [-440,-300,0] to [440,-1,28] 0t7z-lpm3-100-@75qe"
+   ],
+   "rests": true,
+   "between": {
+    "y": [-193,-153]
+   }
+  },
+  {
+   "name": "Floor",
+   "faces": [
+    "board flat [0,0.09,-1] from [-440,-300,0] to [440,-1,28] 0t7z-lpm3-100-@75qe"
+   ],
+   "rests": true,
+   "between": {
+    "y": [-299.9,-285]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Left wheel",
+   "faces": [
+    "board flat [0,-0.09,1] from [-440,-240,17.62] to [440,-1,40] 0t7z-n300-100-lia1-@jn7f"
+   ],
+   "spot": [-305,-238,17.81],
+   "newtons": [0,0,-650]
+  },
+  {
+   "name": "Right wheel",
+   "faces": [
+    "board flat [0,-0.09,1] from [-440,-240,17.62] to [440,-1,40] 0t7z-n300-100-lia1-@jn7f"
+   ],
+   "spot": [305,-111,29.7],
+   "newtons": [0,0,-650]
+  }
+ ]
+}

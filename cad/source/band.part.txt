@@ -1,0 +1,22 @@
+partdown 2
+part "Cover strap" {
+  material "Nylon webbing" (density: 0.0009 g/mm3)
+  color "#ff6a13"
+  bought
+  designation "Hook-and-loop cinch strap, 25 mm x 750 mm (1 x 30 in) or longer"
+
+  param layer: count = 0 in 0..1 "Which layer"
+  let half = 97 + 28 * layer
+  let top = 71 + 28 * layer
+
+  // Goes over the foam cover and closes under the bar
+  // rough: the part under the bar is left out
+  sketch section on yz {
+    outside = polygon([[-half - 2, -18], [-half - 2, top + 2], [half + 2, top + 2], [half + 2, -18]], corner: [0.2, 22, 22, 0.2])
+    inside = polygon([[-half, -20], [-half, top], [half, top], [half, -20]], corner: [0.2, 20, 20, 0.2])
+    loop = outside - inside
+  }
+  body = extrude(section, 25, both: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

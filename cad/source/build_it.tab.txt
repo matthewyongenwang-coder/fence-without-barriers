@@ -1,0 +1,1207 @@
+{
+ "title": "Build it",
+ "about": "Buy, cut and put together both platforms",
+ "show": "build",
+ "format": "2.126",
+ "buy": [
+  {
+   "name": "Birch plywood, 18 mm (sold as 3/4 in), 4 × 8 ft sheet",
+   "size": [
+    "2440 mm",
+    "1220 mm",
+    "18 mm"
+   ],
+   "color": "#e6d3ac",
+   "kerf": "3.2 mm",
+   "pieces": [
+    {
+     "part": "deck.part",
+     "name": "Deck top layer",
+     "size": [
+      "1085 mm",
+      "960 mm"
+     ],
+     "count": 2
+    },
+    "guide.part",
+    {
+     "part": "stop.part",
+     "name": "Wheel stop layer",
+     "size": [
+      "{stop.length}",
+      "{stop.width}"
+     ],
+     "count": 4
+    },
+    {
+     "part": "foot.part",
+     "name": "Bar foot, thick half",
+     "size": [
+      "90 mm",
+      "38 mm"
+     ],
+     "count": 2
+    }
+   ],
+   "step": {
+    "with": "circular",
+    "mark": {
+     "title": "Mark out the thick plywood",
+     "note": "Use a long straight edge and a square. Keep the best face for the top."
+    },
+    "title": "Cut the thick plywood",
+    "note": "Clamp a straight edge to guide the saw. Many stores make long cuts for you.\nCut the small foot pieces last, from the end of a long strip, with a clamped handsaw. Never hold a small block near a power saw.\nWear eye and ear protection and a dust mask."
+   }
+  },
+  {
+   "name": "Birch plywood, 12 mm (sold as 1/2 in), sanded, 4 × 8 ft sheet",
+   "size": [
+    "2440 mm",
+    "1220 mm",
+    "12 mm"
+   ],
+   "color": "#dcc394",
+   "kerf": "3.2 mm",
+   "note": "Not spruce sheathing, which missed the strength target. Measure it in the shop. 11.5 to 13 mm works, and the two layers together must be 29 to 32 mm for the bolts to fit",
+   "pieces": [
+    {
+     "part": "deck.part",
+     "name": "Deck under layer",
+     "size": [
+      "{deck.under_width}",
+      "1085 mm"
+     ],
+     "count": 2
+    },
+    {
+     "part": "ramp.part",
+     "name": "Ramp",
+     "size": [
+      "300 mm",
+      "880 mm"
+     ],
+     "count": 2
+    },
+    {
+     "part": "rampstrip.part",
+     "name": "Ramp support layer",
+     "size": [
+      "880 mm",
+      "25 mm"
+     ],
+     "count": 4
+    },
+    {
+     "part": "foot.part",
+     "name": "Bar foot, thin half",
+     "size": [
+      "90 mm",
+      "38 mm"
+     ],
+     "count": 2
+    }
+   ],
+   "step": {
+    "with": "circular",
+    "mark": {
+     "title": "Mark out the thin plywood",
+     "note": "Lay the under layers and ramps across the sheet, as shown. The long lines of the face grain then run side to side on the deck and front to back on the ramp, which makes both stronger."
+    },
+    "title": "Cut the thin plywood",
+    "note": "Clamp a straight edge to guide the saw. There are only a few millimetres to spare along the sheet."
+   }
+  },
+  {
+   "name": "4040 T-slot aluminum extrusion with 8 mm slots, 1000 mm length",
+   "note": "Nothing to cut. The slot opening must be 8 mm, and the weight at least 1.8 kg per metre, like the one tested. A lighter one is weaker",
+   "count": 2
+  },
+  {
+   "name": "Rubber gym tile, 10 mm (3/8 in) thick, about 24 × 24 in",
+   "size": [
+    "571 mm",
+    "571 mm",
+    "10 mm"
+   ],
+   "color": "#5d6166",
+   "kerf": 0,
+   "pieces": [
+    {
+     "part": "strip.part",
+     "name": "Floor strip half",
+     "size": [
+      "490 mm",
+      "56 mm"
+     ],
+     "count": 16
+    },
+    {
+     "part": "strip.part",
+     "name": "Ramp strip half",
+     "size": [
+      "440 mm",
+      "40 mm"
+     ],
+     "count": 4
+    },
+    "pad.part"
+   ],
+   "step": {
+    "with": "knife",
+    "mark": {
+     "title": "Mark out the rubber tiles",
+     "note": "Chalk shows up best."
+    },
+    "title": "Cut the rubber",
+    "note": "Cut along a metal straight edge in several light passes. Keep your other hand clear.\nCut a 26 mm hole in each foot pad, 30 mm from one end."
+   }
+  },
+  {
+   "name": "Exercise mat, 25 mm (1 in) thick, closed-cell foam, about 71 × 24 in",
+   "size": [
+    "1800 mm",
+    "610 mm",
+    "25 mm"
+   ],
+   "color": "#5d6166",
+   "kerf": 0,
+   "pieces": [
+    {
+     "part": "cover.part",
+     "name": "Bar cover",
+     "size": [
+      "{cover.length}",
+      "{cover.flat_width}"
+     ],
+     "count": 2
+    },
+    {
+     "part": "stoppad.part",
+     "name": "Wheel stop pad",
+     "size": [
+      "{stoppad.length}",
+      "{stoppad.width}"
+     ],
+     "count": 2
+    },
+    {
+     "part": "barpad.part",
+     "name": "Bar pad",
+     "size": [
+      "240 mm",
+      "40 mm"
+     ],
+     "count": 2
+    },
+    {
+     "part": "foam.part",
+     "name": "Side guide pad, middle",
+     "size": [
+      "148 mm",
+      "106 mm"
+     ],
+     "count": 4
+    },
+    {
+     "part": "foam.part",
+     "name": "Side guide pad, end",
+     "size": [
+      "106 mm",
+      "32 mm"
+     ],
+     "count": 8
+    }
+   ],
+   "step": {
+    "with": "knife",
+    "mark": {
+     "title": "Mark out the foam",
+     "note": "Mark the two big covers first."
+    },
+    "title": "Cut the foam",
+    "note": "Use a sharp knife and a metal straight edge.\nCut a 27 mm hole, 20 mm from each end, in both bar pads. A socket goes through it."
+   }
+  },
+  {
+   "name": "Flat-head wood screws, #8 × 1/2 in",
+   "note": "For the joining plates. 32 needed",
+   "count": 1
+  },
+  {
+   "name": "Flat-head wood screws, #8 × 1 in",
+   "note": "For the deck layers and the ramp supports. About 70 needed",
+   "count": 1
+  },
+  {
+   "name": "Self-adhesive anti-slip tape, 50 mm (2 in) wide",
+   "note": "About 4 m. Two rows on each ramp",
+   "count": 1
+  },
+  {
+   "name": "Contact cement for rubber and foam",
+   "note": "About 475 mL",
+   "count": 1
+  },
+  {
+   "name": "Wood glue",
+   "note": "About 800 mL, for the deck layers, wheel stops and small blocks",
+   "count": 1
+  },
+  {
+   "name": "Two-part epoxy glue",
+   "note": "Small tube, for the tee nuts",
+   "count": 1
+  },
+  {
+   "name": "Interior water-based varnish, 946 mL",
+   "note": "Three coats on all wood. Touch up worn spots",
+   "count": 2
+  },
+  {
+   "name": "Sandpaper, 80 and 180 grit"
+  },
+  {
+   "name": "White paint marker",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Tape measure, square and long straight edge",
+  "Circular saw",
+  "Jigsaw with a wood blade",
+  "Handsaw",
+  "Drill",
+  "Drill bits: 3, 8.5 and 10 mm (the 8.5 mm about 117 mm long)",
+  "36 to 38 mm hole saw",
+  "2 clamps",
+  "Hand plane or sanding block",
+  "Small metal file",
+  "Center punch and hammer",
+  "Rubber mallet",
+  "Utility knife",
+  "Paintbrush",
+  "Screwdriver",
+  "13 mm socket with a ratchet",
+  "String",
+  "Hanging scale that reads 50 kg",
+  "120 kg of sandbags or other soft weight",
+  "Safety glasses, ear protection and dust mask"
+ ],
+ "before": [
+  {
+   "title": "Check the limits and the chairs",
+   "note": "Design version 0.1.\nThis design is for a fencer and chair of up to 110 kg together, and hard lunges that push up to 600 N (about 61 kg) at chest height.\nAt 800 N it missed its target in a computer test: strength factor 1.62 against 2, and a corner of the deck lifted about 10.8 mm against 6. No real lunge has been measured.\nWidth across the bottom of the big tires: 560 to 720 mm.\nFront of the small wheels to where a big tire touches the floor: 400 to 490 mm. The slots and guides are laid out for 445 mm.\nThe chair needs an axle tube between the big wheels, and a side frame tube just behind each small wheel.\nIf yours is different, change the design before you cut anything."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "bar.part"
+   ],
+   "steps": [
+    {
+     "title": "Mark and drill the center bars",
+     "by": "drill",
+     "with": "cordless",
+     "mark": true,
+     "note": "Mark one bar along the middle of its slots, always from the same end.\nTop slot: 25 and 225 mm.\nSide slot: 425, 450, 475, 500, 625, 725, 825 and 925 mm.\nPunch each mark. Drill 3 mm, then 8.5 mm, square and right through.\nClamp this bar to the other one, same ends flush, and drill through its holes into the second bar. Matching holes are what let both bolts fit.\nThe bit is a little wider than the slot, so it nicks the slot edges. File the burrs off.\nWith the paint marker, write 1 to 4 beside the close side holes and A to D beside the far ones."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "deck.part"
+   ],
+   "steps": [
+    {
+     "title": "Glue the two deck layers",
+     "by": "coat",
+     "note": "Mark the holes and slots on top first, and keep screws 30 mm away from them.\nSpread wood glue all over the smoother face of the thin layer. Lay it on the underside of the thick one, level at the front and back and 25 mm in from each side. Its face grain runs side to side, and its rougher face shows.\nDrive 1 in screws up from the thin side, about every 200 mm, heads flush. They press the layers together while the glue dries, so you need no clamps. Leave them in.\nWait overnight."
+    },
+    {
+     "title": "Drill the decks",
+     "by": "drill",
+     "with": "cordless",
+     "mark": true,
+     "note": "Depths are from the front edge. Widths are from the center line, on both sides.\nWheel stop holes: 167 deep, 170 and 230 wide, 8.5 mm.\nSide guide holes: 540 and 720 deep, 381 wide, 10 mm.\nBar holes: 115.5 deep, 255.5 wide, and 49 deep, 444 wide. Lay a drilled bar over the two marks, clamp it and drill through it, then open the holes to 10 mm. This keeps the angle right."
+    },
+    {
+     "title": "Cut the slots and corners",
+     "note": "Drill 10 mm at both ends of each slot, then jigsaw between them. Sizes are between the middles of the end holes.\nSix rear slots, 30 mm side to side: 480 and 780 deep, with their middles on the center line and 246 wide.\nFour front slots, front to back: 140 and 280 wide, from 300 to 370 deep.\nHand hole: two 36 mm holes 74 mm apart, 1010 deep, then jigsaw between them.\nRound the four corners to 40 mm. Round every slot edge to about 5 mm, above and below. Sharp edges cut straps."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "guide.part"
+   ],
+   "steps": [
+    {
+     "title": "Drill the side guides",
+     "by": "drill",
+     "with": "cordless",
+     "mark": true,
+     "note": "Two rows of five 10 mm holes, 45 mm from each short end.\nThe first hole is 18 mm from one long edge, and the rest are {guide.pitch as length} apart.\nClamp two guides together and drill both at once."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "stop.part"
+   ],
+   "steps": [
+    {
+     "title": "Glue and drill the wheel stops",
+     "by": "drill",
+     "with": "cordless",
+     "mark": true,
+     "note": "Glue two strips face to face for each stop. Clamp them overnight.\nDrill four 10 mm holes through each, 23 and 83 mm from both ends.\nRound the top edges."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ramp.part"
+   ],
+   "steps": [
+    {
+     "title": "Thin the front of each ramp",
+     "by": "mill",
+     "note": "Clamp the ramp flat, with the better face up. Plane or sand the last {ramp.taper as length} of the top down to about {ramp.toe as length} at the edge. Thinner wood would splinter."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rampstrip.part",
+    "foot.part"
+   ],
+   "steps": [
+    {
+     "title": "Glue the ramp supports and feet",
+     "by": "coat",
+     "note": "Glue the ramp support layers in pairs, face to face. Plane one long top edge about 2.3 mm lower, to match the slope of the ramp.\nGlue a thick and a thin foot piece together. Put weights on them overnight.\nClamp each foot on scrap wood and drill 8.5 mm through, 30 mm from one end."
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set the tee nuts and varnish the wood",
+   "note": "The two platforms are the same, so do every step twice.\nLay each deck upside down. Eight tee nuts go in from below, and four go into the top of each wheel stop.\nPut a little epoxy under each flange, on bare wood, and keep it off the threads. Hammer the nut flat and leave it for 24 hours. The glue is meant to stop it from turning.\nWith the paint marker, write the name, the year and \"110 kg limit, fencer and chair\" on each deck.\nThen brush three coats of varnish on all the wood. Cover every edge, hole and slot, because damp gets in there.\nOpen the windows for the glue and the varnish, and keep flames and sparks away. If you use an oil varnish instead, dry the rags flat outdoors. A heap of oily rags can catch fire.",
+   "moves": [
+    {
+     "on": "one.deck",
+     "up": "-z"
+    },
+    {
+     "on": "two.deck",
+     "up": "-z"
+    },
+    {
+     "add": "one.nuts_bar_right",
+     "on": "one.deck",
+     "from": "-z",
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "one.nuts_bar_left",
+     "on": "one.deck",
+     "from": "-z",
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "one.nuts_guide_right",
+     "on": "one.deck",
+     "from": "-z",
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "one.nuts_guide_left",
+     "on": "one.deck",
+     "from": "-z",
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "one.stop_nuts",
+     "on": "one.stop",
+     "from": "+z",
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "two.nuts_bar_right",
+     "on": "two.deck",
+     "from": "-z",
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "two.nuts_bar_left",
+     "on": "two.deck",
+     "from": "-z",
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "two.nuts_guide_right",
+     "on": "two.deck",
+     "from": "-z",
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "two.nuts_guide_left",
+     "on": "two.deck",
+     "from": "-z",
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "two.stop_nuts",
+     "on": "two.stop",
+     "from": "+z",
+     "by": "press",
+     "with": "hammer"
+    }
+   ]
+  },
+  {
+   "title": "Bolt on the wheel stops",
+   "note": "Hold the stop on the top side of the deck. Put the 70 mm bolts up through a washer, the deck and the stop.\nTighten until snug, then an eighth of a turn more, with the push of a few fingers. More can crush the wood.",
+   "moves": [
+    {
+     "add": "one.stop",
+     "on": "one.deck",
+     "from": "+z"
+    },
+    {
+     "add": "one.washers_stop",
+     "on": "one.deck",
+     "from": "-z"
+    },
+    {
+     "add": "one.bolts_stop",
+     "on": "one.washers_stop",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "two.stop",
+     "on": "two.deck",
+     "from": "+z"
+    },
+    {
+     "add": "two.washers_stop",
+     "on": "two.deck",
+     "from": "-z"
+    },
+    {
+     "add": "two.bolts_stop",
+     "on": "two.washers_stop",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Glue the rubber and build the ramps",
+   "note": "Two halves end to end make each long strip. They start 85 mm from the front edge. The middles of the inner ones are 90 mm from the center line. The outer ones sit level with the sides of the thin layer.\nSpread contact cement on both faces, wait until it's tacky, then press hard. Keep the slots and nuts clear. Open the windows, with no flames near.\nScrew the wood support under each ramp from the top, 44 mm from the thick edge, with four 1 in screws. Sink the heads.\nGlue the ramp's rubber strip underneath, with its middle 173 mm from the thick edge.",
+   "moves": [
+    {
+     "add": "one.strip_a",
+     "on": "one.deck",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "one.strip_b",
+     "on": "one.deck",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "one.strip_c",
+     "on": "one.deck",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "one.strip_d",
+     "on": "one.deck",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "one.ramp_strip",
+     "on": "one.ramp",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "one.ramp_rubber",
+     "on": "one.ramp",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "two.strip_a",
+     "on": "two.deck",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "two.strip_b",
+     "on": "two.deck",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "two.strip_c",
+     "on": "two.deck",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "two.strip_d",
+     "on": "two.deck",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "two.ramp_strip",
+     "on": "two.ramp",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "two.ramp_rubber",
+     "on": "two.ramp",
+     "from": "-z",
+     "glue": true
+    }
+   ],
+   "mark": {
+    "parts": [
+     "one.strip_a",
+     "one.strip_b",
+     "one.strip_c",
+     "one.strip_d"
+    ],
+    "on": "one.deck",
+    "from": "-z"
+   }
+  },
+  {
+   "title": "Turn over and join the ramps",
+   "note": "Each finished platform weighs a little over 30 kg, so lift it with two people.\nPush the ramp's thick edge against the back of the deck. The tops should be level. Sand them if not.\nScrew four plates across the joint with 1/2 in screws, 90 and 405 mm from the center line. File off any point that comes through.\nStick anti-slip tape over the front edge of the ramp and across its middle.",
+   "moves": [
+    {
+     "on": "one.deck",
+     "up": "+z"
+    },
+    {
+     "on": "two.deck",
+     "up": "+z"
+    },
+    {
+     "add": "one.ramp",
+     "on": "one.deck",
+     "from": [
+      -0.334,
+      -0.943,
+      0
+     ]
+    },
+    {
+     "add": "one.ramp_plate_a",
+     "on": "one.deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "one.ramp_plate_b",
+     "on": "one.deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "one.ramp_plate_c",
+     "on": "one.deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "one.ramp_plate_d",
+     "on": "one.deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "two.ramp",
+     "on": "two.deck",
+     "from": [
+      0.334,
+      0.943,
+      0
+     ]
+    },
+    {
+     "add": "two.ramp_plate_a",
+     "on": "two.deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "two.ramp_plate_b",
+     "on": "two.deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "two.ramp_plate_c",
+     "on": "two.deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "two.ramp_plate_d",
+     "on": "two.deck",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Glue on the foam",
+   "note": "Try the cement on a scrap of foam first.\nGlue a pad on top of each wheel stop.\nGlue three pads on each side guide, and leave the two rows of holes clear.",
+   "moves": [
+    {
+     "add": "one.stop_pad",
+     "on": "one.stop",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "one.guide_right_pad_middle",
+     "on": "one.guide_right",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "one.guide_right_pad_front",
+     "on": "one.guide_right",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "one.guide_right_pad_back",
+     "on": "one.guide_right",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "one.guide_left_pad_middle",
+     "on": "one.guide_left",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "one.guide_left_pad_front",
+     "on": "one.guide_left",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "one.guide_left_pad_back",
+     "on": "one.guide_left",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "two.stop_pad",
+     "on": "two.stop",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "two.guide_right_pad_middle",
+     "on": "two.guide_right",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "two.guide_right_pad_front",
+     "on": "two.guide_right",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "two.guide_right_pad_back",
+     "on": "two.guide_right",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "two.guide_left_pad_middle",
+     "on": "two.guide_left",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "two.guide_left_pad_front",
+     "on": "two.guide_left",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "two.guide_left_pad_back",
+     "on": "two.guide_left",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Bolt on the side guides",
+   "note": "Use the 50 mm bolts with washers, snug plus an eighth of a turn.\nPick the holes that leave less than 10 mm beside each tire. For half a step, turn the guide end for end.\nDraw a paint line across each bolt head and washer, so that you can see if it turns.",
+   "moves": [
+    {
+     "add": "one.guide_right",
+     "on": "one.deck",
+     "from": "+z"
+    },
+    {
+     "add": "one.washers_guide_right",
+     "on": "one.guide_right",
+     "from": "+z"
+    },
+    {
+     "add": "one.bolts_guide_right",
+     "on": "one.washers_guide_right",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "one.guide_left",
+     "on": "one.deck",
+     "from": "+z"
+    },
+    {
+     "add": "one.washers_guide_left",
+     "on": "one.guide_left",
+     "from": "+z"
+    },
+    {
+     "add": "one.bolts_guide_left",
+     "on": "one.washers_guide_left",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "two.guide_right",
+     "on": "two.deck",
+     "from": "+z"
+    },
+    {
+     "add": "two.washers_guide_right",
+     "on": "two.guide_right",
+     "from": "+z"
+    },
+    {
+     "add": "two.bolts_guide_right",
+     "on": "two.washers_guide_right",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "two.guide_left",
+     "on": "two.deck",
+     "from": "+z"
+    },
+    {
+     "add": "two.washers_guide_left",
+     "on": "two.guide_left",
+     "from": "+z"
+    },
+    {
+     "add": "two.bolts_guide_left",
+     "on": "two.washers_guide_left",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Thread the straps",
+   "note": "Each platform has five loops. Push each one down a slot, under the deck and up its partner.\nKeep the ratchet on top, near the back slot.\nEach label must show a working load of at least 227 kg (500 lb), or a break strength of at least 680 kg (1500 lb).",
+   "moves": [
+    {
+     "add": "one.strap_axle_right",
+     "on": "one.deck",
+     "from": "+z"
+    },
+    {
+     "add": "one.strap_axle_left",
+     "on": "one.deck",
+     "from": "+z"
+    },
+    {
+     "add": "one.strap_middle",
+     "on": "one.deck",
+     "from": "+z"
+    },
+    {
+     "add": "one.strap_front_right",
+     "on": "one.deck",
+     "from": "+z"
+    },
+    {
+     "add": "one.strap_front_left",
+     "on": "one.deck",
+     "from": "+z"
+    },
+    {
+     "add": "two.strap_axle_right",
+     "on": "two.deck",
+     "from": "+z"
+    },
+    {
+     "add": "two.strap_axle_left",
+     "on": "two.deck",
+     "from": "+z"
+    },
+    {
+     "add": "two.strap_middle",
+     "on": "two.deck",
+     "from": "+z"
+    },
+    {
+     "add": "two.strap_front_right",
+     "on": "two.deck",
+     "from": "+z"
+    },
+    {
+     "add": "two.strap_front_left",
+     "on": "two.deck",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Finish the two center bars",
+   "note": "Slide a T-nut into the lower slot, 755 mm from the end with the top holes.\nGlue the rubber pad under the foot block. Bolt the foot on with a 40 mm bolt and a washer, long end toward the deck.\nTap in the end caps. Glue on the bar pad, with its holes over the bolt holes.",
+   "moves": [
+    {
+     "add": "one.foot_nut",
+     "on": "one.bar",
+     "from": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "add": "one.foot_pad",
+     "on": "one.foot",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "one.foot",
+     "on": "one.bar",
+     "from": "-z"
+    },
+    {
+     "add": "one.foot_washer",
+     "on": "one.foot",
+     "from": "-z"
+    },
+    {
+     "add": "one.foot_bolt",
+     "on": "one.foot_washer",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "one.cap_a",
+     "on": "one.bar",
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "one.cap_b",
+     "on": "one.bar",
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "one.bar_pad",
+     "on": "one.bar",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "two.foot_nut",
+     "on": "two.bar",
+     "from": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "add": "two.foot_pad",
+     "on": "two.foot",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "two.foot",
+     "on": "two.bar",
+     "from": "-z"
+    },
+    {
+     "add": "two.foot_washer",
+     "on": "two.foot",
+     "from": "-z"
+    },
+    {
+     "add": "two.foot_bolt",
+     "on": "two.foot_washer",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "two.cap_a",
+     "on": "two.bar",
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "two.cap_b",
+     "on": "two.bar",
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "two.bar_pad",
+     "on": "two.bar",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Bolt a bar to each deck",
+   "note": "The bar goes at the front corner on the sword-arm side: right for a right-hander, left for a left-hander.\nUse the 70 mm bolts with washers. Turn the socket through the holes in the foam, snug plus an eighth of a turn.\nDraw a paint line across each bolt head and washer.",
+   "moves": [
+    {
+     "add": "one.bar",
+     "on": "one.deck",
+     "from": "+z"
+    },
+    {
+     "add": "one.washers_bar",
+     "on": "one.bar",
+     "from": "+z"
+    },
+    {
+     "add": "one.bolts_bar",
+     "on": "one.washers_bar",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "two.bar",
+     "on": "two.deck",
+     "from": "+z"
+    },
+    {
+     "add": "two.washers_bar",
+     "on": "two.bar",
+     "from": "+z"
+    },
+    {
+     "add": "two.bolts_bar",
+     "on": "two.washers_bar",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Join the bars and set the distance",
+   "note": "Nobody may be on either platform while you do this.\nPick a letter and a number, such as B3. Put one 100 mm bolt through B on one bar and 3 on the other. Put the second bolt through the same two labels the other way round.\nAdd washers and star nuts, and tighten hard by hand. Always use both bolts.\nThen push the two bars apart by hand. If you can see a gap or they rattle, the nuts aren't clamping. Add a washer under each.\nA1 is the closest and D4 the farthest. Each number adds {bar.hole_step as length}, and each letter adds 100 mm.",
+   "moves": [
+    {
+     "add": "two.bar",
+     "on": "one.bar",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "head_washer_near",
+      "head_washer_far"
+     ],
+     "on": "one.bar",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "bolt_near",
+      "bolt_far"
+     ],
+     "on": "one.bar",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "nut_washer_near",
+      "nut_washer_far"
+     ],
+     "on": "two.bar",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "nut_near",
+      "nut_far"
+     ],
+     "on": "two.bar",
+     "from": "-y",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Cover the bars",
+   "note": "Lay one foam cover over the bars from each side, so that they overlap in the middle.\nClose two hook-and-loop straps round each one, under the bars.\nThe foam is meant to soften a fall onto the bars and bolts.",
+   "moves": [
+    {
+     "add": "one.cover",
+     "on": "one.bar",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "one.band_a",
+      "one.band_b"
+     ],
+     "on": "one.cover",
+     "from": "+z"
+    },
+    {
+     "add": "two.cover",
+     "on": "one.cover",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "two.band_a",
+      "two.band_b"
+     ],
+     "on": "two.cover",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Check the angle",
+   "note": "Stretch a string between the two wheel stops, from the end nearest the other platform to the same end over there.\nFrom that end of one stop, mark 500 mm along the string, and 500 mm straight back along the deck.\nThe two marks should be about 819 mm apart. From 794 to 843 mm is within 110 ± 5°. Outside that, don't use the frame.\nDo the same on the other platform.",
+   "show": [
+    "one",
+    "two"
+   ]
+  },
+  {
+   "title": "Strap down an empty chair",
+   "note": "Roll it up the ramp until the small wheels touch the stop. The ramp is steep, 1 in 8, so a helper should always push a fencer up and hold the chair on the way down.\nTwo axle straps: over the axle tube, just inside each big wheel. They may lean a little.\nTwo front straps: over the frame tube just behind each small wheel, one leg on each side of it.\nBackup strap: over the middle of the axle tube. Use it every time.\nTighten, fold every ratchet flat until it clicks, and tie the loose end over the handle. Keep ratchets low, out of the fencer's reach.\nAfter 10 minutes, tighten them again.\nNever strap over a tire, a spoke or the footrest.",
+   "show": [
+    "one",
+    "two"
+   ]
+  },
+  {
+   "title": "Pull test with nobody in the chair",
+   "note": "Do this with both platforms joined and both chairs strapped on.\nStrap 60 kg of sandbags to each seat. Stand clear of the side you pull toward.\nHook a hanging scale to the top of the backrest. It finds loose bolts and slipping straps. It is gentler than a hard lunge, so it does not prove the frame is strong enough.\nPull to 50 kg and hold for 10 seconds: left, right, forward and back.\nNo wheel should lift or slide more than 10 mm on the deck, and no strap should slip.\nTighten everything and do it again. If it fails, don't use the frame.",
+   "show": [
+    "one",
+    "two"
+   ]
+  },
+  {
+   "title": "Have a coach check it before use",
+   "note": "Ask a certified fencing coach to inspect the frame, the straps and the angle before anyone sits in it.\nAlways use both platforms joined, with a fencer on each. One alone can tip.\nTighten every bolt again after the first session, and after a week.",
+   "show": [
+    "one",
+    "two"
+   ]
+  },
+  {
+   "title": "Checks that keep it working",
+   "note": "Before each session: push and pull each chair hard. See that both distance bolts are in and tight, the paint lines on the bar and side guide bolts still meet, every ratchet is folded and tied, no strap is cut or fuzzy, and the foam covers are on.\nEvery month: look for cracks round the bar holes with a bright light. Try every bolt. Glue down loose rubber or foam, varnish bare wood, and repeat the pull test.\nReplace straps, distance bolts and star nuts every 2 years, and a strap at any cut, burn or slip. Store straps out of the sun.\nReplace a bar at any crack or bend, or if the plain end of a 9.5 mm drill bit fits into a distance hole. Replace wood that is soft, split at a hole, or where the two layers come apart.",
+   "show": [
+    "one",
+    "two"
+   ]
+  }
+ ],
+ "flexible": [
+  "one.strap_axle_right",
+  "one.strap_axle_left",
+  "one.strap_middle",
+  "one.strap_front_right",
+  "one.strap_front_left",
+  "one.cover",
+  "one.band_a",
+  "one.band_b",
+  "one.bar_pad",
+  "one.stop_pad",
+  "two.strap_axle_right",
+  "two.strap_axle_left",
+  "two.strap_middle",
+  "two.strap_front_right",
+  "two.strap_front_left",
+  "two.cover",
+  "two.band_a",
+  "two.band_b",
+  "two.bar_pad",
+  "two.stop_pad"
+ ]
+}

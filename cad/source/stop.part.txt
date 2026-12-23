@@ -1,0 +1,26 @@
+partdown 2
+part "Front wheel stop" {
+  material "Birch plywood" (density: 0.00068 g/mm3, modulus: 6500 MPa, yield: 25 MPa, ultimate: 45 MPa)
+  color "#e6d3ac"
+  made by saw then drill then grind
+  or made by cnc_router
+
+  // why: plywood and not extrusion. The thin walls of an extrusion can yield where a small wheel pushes near the end, and this is made of deck offcuts
+  param length: length = 506 in 480..520 "Length"
+  // why: 36 wide leaves about 5 mm to the end of the bar, more than hand drilling can use up
+  param width: length = 36 in 34..40 "Width"
+  param layer: length = 18 in 15..19 "Plywood thickness"
+
+  // rough: drawn as one piece. It is two strips glued face to face
+  sketch plan on xy { outline = rect(length, width, corner: 3) }
+  body = extrude(plan, 2 * layer)
+
+  // Bolts come up through these from under the deck, into tee nuts in the top
+  // why: in pairs, close to where the small wheels push
+  bolt_holes = hole(body.top, at: [[-230, 0], [-170, 0], [170, 0], [230, 0]], d: 10)
+  soft_edge = fillet(edges(body.top, body.sides), 3)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nuts = axis(bolt_holes, at: body.top)
+  frame pad_top = place(origin: [0, 0, 2 * layer], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Wheel stop pad" {
+  material "Foam" (density: 0.0001 g/mm3)
+  color "#5d6166"
+  made by cut
+
+  param length: length = 506 in 480..520 "Length"
+  param width: length = 36 in 34..40 "Width"
+  param thick: length = 25 in 12..26 "Foam thickness"
+
+  // Plain strip from the exercise mat, glued on top of the stop
+  sketch plan on xy { outline = rect(length, width, corner: 3) }
+  body = extrude(plan, thick)
+  // rough: no need to cut these. The foam squashes over the nuts and bolt tips, which stand up to 4 mm out of the wood
+  nut_dents = hole(body.bottom, at: [[-230, 0], [-170, 0], [170, 0], [230, 0]], d: 25, depth: 5)
+  soft_edge = fillet(edges(body.top, body.side(outline)), 6)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

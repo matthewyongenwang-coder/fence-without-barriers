@@ -1,0 +1,63 @@
+{
+ "title": "Wheel pushing the side guide",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 2,
+ "body": "one.guide_right",
+ "dependsOn": [
+  "one.deck",
+  "one.bolts_guide_right[0]"
+ ],
+ "partMaterial": "Birch plywood",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 3997480588,
+  "yieldWhenRun": 25,
+  "others": "dax2id82166136261:3iv3f,3yi3h,4iv5w,78has,8zznx,bb17z,cie9w,dy1x3,fqvky,fufco,js75e,kld5e,kroi0,ln949,my38c,p1bpw,q7pe1,skaq5 w9mfw c1qps 0.743 476000 769.3 505 695.4 1.4,tp2r7 ur48g g3ugu 41.1 62500000 1027.3 504.8 695.8 -15,wswcj,x6cjd,yvlsk",
+  "touchedWhenRun": [0,1,0],
+  "ranOn": "dax2id82166136261z 3223416194 3522757419 [0,0,1] 2922353800 1"
+ },
+ "partBox": [
+  [0,-135,0],
+  [126,135,18]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "allowances": [
+  {
+   "name": "damp or knots",
+   "strength": 0.8,
+   "stiffness": 0.9
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Bolts",
+   "faces": [
+    "row_near hole [0,0,-1] from [13,-95,0] to [23,-85,18] 0t7z-k4dz-314-5k8q-49o7-@8iuq",
+    "row_far hole [0,0,-1] from [13,85,0] to [23,95,18] 0t7z-k4dz-314-np8b-9m2o-@oku5"
+   ]
+  },
+  {
+   "name": "Deck",
+   "faces": [
+    "body flat [0,0,-1] from [0,-135,0] to [126,135,0] 0t7z-lpm3-97-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": [15,126]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Tire",
+   "faces": [
+    "body flat [-1,0,0] from [0,-125,0] to [0,125,15] 0t7z-lpm3-100-@g88y"
+   ],
+   "spot": [0,0,9],
+   "newtons": [1000,0,0]
+  }
+ ]
+}

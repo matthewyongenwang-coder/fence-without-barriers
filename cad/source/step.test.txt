@@ -1,0 +1,93 @@
+{
+ "title": "Stepping on the bar end",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 15,
+ "body": "one.bar",
+ "dependsOn": [
+  "one.deck",
+  "one.bolts_bar[0]",
+  "one.foot",
+  "one.foot_pad"
+ ],
+ "partMaterial": "6063-T5 aluminum",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 3256867002,
+  "yieldWhenRun": 110,
+  "others": "dax2id82166136261:3iv3f,3yi3h,4iv5w,78has,8zznx,bb17z,cie9w uc32n 6kt03 0.136 205000 116.7 625 -20 -35,dy1x3,fqvky,fufco,js75e,kld5e,kroi0,ln949,my38c,p1bpw,q7pe1 7cu5s 7sonu 0.0631 68400 116.7 625 -20 -55,skaq5 65nnn 0m2ok 0.743 451000 769.3 625 -20.4 -18.6,tp2r7 vm95f 785mx 41.1 102000000 1027.3 625 -20 -35,wswcj,x6cjd,yvlsk",
+  "touchedWhenRun": [1,0,0,0,0,1,1],
+  "ranOn": "dax2id82166136261z 3690690663 3569388175 [0,0,1] 3701784048 3"
+ },
+ "partBox": [
+  [0,-20,-20],
+  [1000,20,20]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Inner bolt",
+   "faces": [
+    "deck_holes hole [0,0,-1] from [20.75,-4.25,-7.75] to [29.25,4.25,7.75] 0t7z-m3x4-253-dek6-@nz68"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shoe, one side",
+   "faces": [
+    "body flat [0,0,1] from [0,4.07,20] to [1000,17,20] 0t7z-c9g1-100-r42o-iwfr-@vbh7"
+   ],
+   "spot": [970,12,20],
+   "newtons": [0,0,-490.3],
+   "supports": false
+  },
+  {
+   "name": "Shoe, other side",
+   "faces": [
+    "body flat [0,0,1] from [0,-17,20] to [1000,-4.07,20] 0t7z-o2a5-100-pnw1-iwfr-@vbh7"
+   ],
+   "spot": [970,-12,20],
+   "newtons": [0,0,-490.3],
+   "supports": false
+  },
+  {
+   "name": "Outer bolt, one side",
+   "faces": [
+    "body flat [0,0,1] from [0,4.07,20] to [1000,17,20] 0t7z-c9g1-100-r42o-iwfr-@vbh7"
+   ],
+   "spot": [225,12,20],
+   "newtons": [0,0,-449.244242],
+   "supports": true
+  },
+  {
+   "name": "Outer bolt, other side",
+   "faces": [
+    "body flat [0,0,1] from [0,-17,20] to [1000,-4.07,20] 0t7z-o2a5-100-pnw1-iwfr-@vbh7"
+   ],
+   "spot": [225,-12,20],
+   "newtons": [0,0,-449.244242],
+   "supports": true
+  },
+  {
+   "name": "Foot, one side",
+   "faces": [
+    "body flat [0,0,-1] from [0,4.07,-20] to [1000,17,-20] 0t7z-5rv0-100-uhth-yyxs-@yo3p"
+   ],
+   "spot": [755,12,-20],
+   "newtons": [0,0,757.784039],
+   "supports": true
+  },
+  {
+   "name": "Foot, other side",
+   "faces": [
+    "body flat [0,0,-1] from [0,-17,-20] to [1000,-4.07,-20] 0t7z-m9so-100-9nia-yyxs-@yo3p"
+   ],
+   "spot": [755,-12,-20],
+   "newtons": [0,0,757.784039],
+   "supports": true
+  }
+ ]
+}

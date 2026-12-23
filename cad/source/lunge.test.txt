@@ -1,0 +1,101 @@
+{
+ "title": "Lunge on one side",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 4,
+ "body": "one.deck",
+ "dependsOn": [
+  "one.strip_a",
+  "one.strip_b",
+  "one.strip_c",
+  "one.strip_d",
+  "one.guide_right"
+ ],
+ "partMaterial": "Birch plywood",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 3997480588,
+  "yieldWhenRun": 25,
+  "others": "dax2id82166136261:3iv3f,3yi3h,4iv5w,78has,8zznx,bb17z,cie9w,dy1x3,fqvky,fufco,js75e 48unh 7h08s 1.62 2450000 1111.7 827.8 250.8 49,kld5e,kroi0,ln949,my38c jxrsl p7pnq 5.6 5090000 1164.5 827.8 250.8 5,p1bpw,q7pe1,skaq5,tp2r7,wswcj,x6cjd,yvlsk",
+  "touchedWhenRun": [1,1,1,1,0,0],
+  "ranOn": "dax2id82166136261z 4163575909 3522757419 [0,0,1] 2424865118 24"
+ },
+ "partBox": [
+  [-480,-900,10],
+  [480,185,40]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "allowances": [
+  {
+   "name": "damp or knots",
+   "strength": 0.8,
+   "stiffness": 0.9
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Strip 1",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-455,-399],
+    "y": [-880,100]
+   }
+  },
+  {
+   "name": "Strip 2",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-118,-62],
+    "y": [-880,100]
+   }
+  },
+  {
+   "name": "Strip 3",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": [62,118],
+    "y": [-880,100]
+   }
+  },
+  {
+   "name": "Strip 4",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": [399,455],
+    "y": [-880,100]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rear wheel",
+   "faces": [
+    "body flat [0,0,1] from [-477,-900,40] to [477,182,40] 0t7z-lpm3-98-@c1ly"
+   ],
+   "spot": [305,-445,40],
+   "newtons": [0,0,-1150]
+  },
+  {
+   "name": "Front wheel",
+   "faces": [
+    "body flat [0,0,1] from [-477,-900,40] to [477,182,40] 0t7z-lpm3-98-@c1ly"
+   ],
+   "spot": [200,-55,40],
+   "newtons": [0,0,-765]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+partdown 2
+part "Tee nut" {
+  material "1018 steel"
+  color "#a9afb5"
+  bought
+  designation "Tee nut M8 x 10 mm"
+
+  // Flat flange that sits against the underside of the deck
+  // rough: the prongs that bite into the wood are left out
+  sketch flange_plan on xy(-1.5) { flange_disc = circle(d: 22) }
+  flange = extrude(flange_plan, 1.5)
+
+  // Barrel in the wood
+  sketch barrel_plan on xy { barrel_disc = circle(d: 9.9) }
+  barrel = extrude(barrel_plan, 10)
+
+  // M8 thread
+  thread_hole = hole(flange.bottom, at: [0, 0], thread: "M8")
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

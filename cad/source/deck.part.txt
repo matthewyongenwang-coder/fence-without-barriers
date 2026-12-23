@@ -1,0 +1,82 @@
+partdown 2
+part "Deck" {
+  // rough: it is two layers of birch plywood glued and screwed together, but drawn as one piece. The strength and stiffness are cautious figures
+  // why: birch under it too, not spruce sheathing. Spruce is weak across its grain, and missed the strength target
+  material "Birch plywood" (density: 0.00068 g/mm3, modulus: 6500 MPa, yield: 25 MPa, ultimate: 45 MPa)
+  color "#e6d3ac"
+  made by saw then drill then grind
+
+  param width: length = 960 in 940..960 "Width"
+  param rear: length = 900 in 880..905 "Depth behind the wheel stop"
+  param ahead: length = 185 in 180..200 "Depth ahead of the wheel stop"
+  param top_layer: length = 18 in 15..19 "Top layer thickness"
+  param under_layer: length = 12 in 11.5..13 "Under layer thickness"
+  param under_width: length = 910 in 900..960 "Under layer width"
+  // why: one 18 mm layer bent too much when a fencer leaned hard. Its far corner lifted about 22 mm in the stress test
+  let thick = top_layer + under_layer
+
+  // The deck. Two of its top layers come out of one 1220 x 2440 mm sheet
+  // why: 1085 deep, because two of those fit in the sheet's 2440 mm length
+  sketch plan on xy(10) {
+    outline = rect(width, rear + ahead, center: [0, (ahead - rear) / 2], corner: 40)
+  }
+  body = extrude(plan, thick)
+
+  // The under layer is a little narrower
+  // why: so that both under layers and both ramps come out of one more sheet, with its strong direction across the deck
+  sketch edge_plan on body.bottom {
+    edges_out = rect(40, rear + ahead + 10, center: [under_width / 2 + 20, (rear - ahead) / 2]) + rect(40, rear + ahead + 10, center: [0 - under_width / 2 - 20, (rear - ahead) / 2])
+  }
+  // why: this sketch looks up at the underside, so front and back are swapped in it
+  narrow_under = cut(edge_plan, depth: under_layer)
+
+  // The bolts of the center bar. The second pair is for a left-handed fencer
+  // why: 200 mm apart, so that a sideways push on the bar can't pull them out of the plywood, and so that a small drilling error hardly turns the bar
+  let near_x = 232 + 25 * cos(19.5 deg)
+  let near_y = 61 + 25 * sin(19.5 deg)
+  let far_x = near_x + 200 * cos(19.5 deg)
+  let far_y = near_y + 200 * sin(19.5 deg)
+  bar_right = hole(body.top, at: [[near_x, near_y], [far_x, far_y]], d: 10)
+  bar_left = hole(body.top, at: [[0 - near_x, near_y], [0 - far_x, far_y]], d: 10)
+
+  // The bolts of the front wheel stop
+  // why: in pairs, close to where the small wheels push
+  stop_holes = hole(body.top, at: [[-230, 18], [-170, 18], [170, 18], [230, 18]], d: 8.5)
+
+  // The bolts of the side guides
+  guide_right = hole(body.top, at: [[381, -535], [381, -355]], d: 10)
+  guide_left = hole(body.top, at: [[-381, -535], [-381, -355]], d: 10)
+
+  // Slots for the straps. The pairs in front are for the chair's side tube, just behind the small wheel. The three rear pairs are for the axle tube, and the middle one is for the backup strap
+  // why: the rear slots are short, because a long slot across the deck weakens it where a hard backward pull bends it most. The straps can lean a little to reach the axle tube of a wider or narrower chair
+  // rough: no real chair is measured yet, so the places of the axle and side tubes are typical ones
+  sketch strap_plan on body.top {
+    axle_front = slot(from: [231, -295], to: [261, -295], width: 10)
+    axle_back = slot(from: [231, -595], to: [261, -595], width: 10)
+    side_inner = slot(from: [140, -185], to: [140, -115], width: 10)
+    side_outer = slot(from: [280, -185], to: [280, -115], width: 10)
+    right_side = axle_front + axle_back + side_inner + side_outer
+    middle = slot(from: [-15, -295], to: [15, -295], width: 10) + slot(from: [-15, -595], to: [15, -595], width: 10)
+    all = right_side + mirror(right_side, across: y) + middle
+  }
+  strap_slots = cut(strap_plan)
+
+  // A hand hole to carry the deck by
+  sketch hand_plan on body.top { grip = slot(from: [-37, -825], to: [37, -825], width: 36) }
+  hand_hole = cut(hand_plan)
+
+  // Round edges, so that the wood can't cut a hand or wear the straps
+  // why: 5 mm in the slots, top and bottom, because a tight strap bends round them. The back edge stays square, to meet the ramp
+  soft_rim = fillet(edges(body.top, body.side(outline.left) + body.side(outline.right) + body.side(outline.top)), 3, run_on: false)
+  soft_slots = fillet(edges(body.top + body.bottom, strap_slots), 5)
+  soft_hand = fillet(edges(body.top + body.bottom, hand_hole), 3)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bar_right_under = axis(bar_right, at: body.bottom)
+  frame bar_left_under = axis(bar_left, at: body.bottom)
+  frame stop_under = axis(stop_holes, at: body.bottom)
+  frame guide_right_over = axis(guide_right, at: body.top)
+  frame guide_left_over = axis(guide_left, at: body.top)
+  frame guide_right_under = axis(guide_right, at: body.bottom)
+  frame guide_left_under = axis(guide_left, at: body.bottom)
+}

@@ -1,0 +1,22 @@
+partdown 2
+part "End cap" {
+  material "Polyethylene" (density: 0.00095 g/mm3)
+  color "#5d6166"
+  bought
+  designation "End cap for 40 x 40 mm T-slot extrusion"
+  or made by print, material "PETG"
+
+  param size: length = 40 in 39..41 "Extrusion size"
+
+  // Cover with round edges, so that no cut end is left bare
+  sketch cover_plan on xy { outline = rect(size, size, corner: 3) }
+  cover = extrude(cover_plan, 4)
+  soft_edge = fillet(edges(cover.top, cover.sides), 2)
+
+  // The pin that is pushed into the bore
+  // rough: a bought cap may have clips in the slots as well
+  sketch pin_plan on cover.bottom { pin = circle(d: 6.6) }
+  pin = extrude(pin_plan, 12)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

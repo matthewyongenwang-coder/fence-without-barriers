@@ -1,0 +1,18 @@
+partdown 2
+part "Rubber strip" {
+  material "Recycled rubber" (density: 0.0011 g/mm3)
+  color "#5d6166"
+  made by cut
+  or bought
+
+  param length: length = 980 in 300..1000 "Length"
+  param width: length = 60 in 30..80 "Width"
+  param thick: length = 10 in 8..12 "Thickness"
+
+  // rough: the long ones are drawn in one piece. Each is two short pieces laid end to end, cut from gym tiles
+  // The strip lifts the deck off the floor for the straps, and grips the floor
+  sketch plan on xy { outline = rect(width, length, corner: 6) }
+  body = extrude(plan, thick)
+
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

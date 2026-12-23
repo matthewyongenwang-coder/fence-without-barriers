@@ -1,0 +1,42 @@
+partdown 2
+assembly "Wheelchair fencing frame" {
+  // Design version 0.1
+  param distance_step: count = 8 in 0..15 "Distance setting, 25 mm each"
+  param chair_width: length = 640 in 560..720 "Chair width at the floor"
+  param first_left: count = 0 in 0..1 "First fencer is left-handed"
+  param second_left: count = 0 in 0..1 "Second fencer is left-handed"
+
+  // why: both platforms are the same build. The second is turned round, so there is one set of parts to learn
+  use one = assembly("platform.asm", chair_width: chair_width, left_handed: first_left, outer_face: 0, number_hole: distance_step - 4 * floor(distance_step / 4), letter_hole: floor(distance_step / 4), cover_layer: 0)
+  use two = assembly("platform.asm", chair_width: chair_width, left_handed: second_left, outer_face: abs(first_left - second_left), cover_layer: 1)
+  use bolt_near = part("bolt.part", length: 100)
+  use bolt_far = part("bolt.part", length: 100)
+  use head_washer_near = part("washer.part")
+  use head_washer_far = part("washer.part")
+  use nut_washer_near = part("washer.part")
+  use nut_washer_far = part("washer.part")
+  use nut_near = part("nutknob.part")
+  use nut_far = part("nutknob.part")
+
+  // The first platform, turned so that the center bar runs left to right
+  frame first_at = place(origin: [-864, 39.9, 0], z: [0, 0, 1], x: [cos(19.5 deg), 0 - sin(19.5 deg), 0])
+  joint first_joint = fixed(first_at, one.deck.home, same_way: true)
+
+  // The fencing distance: take out both bolts, slide, and put them back in the holes that line up
+  // why: one bolt goes through a number on one half and a letter on the other, and the second bolt through the same two labels the other way round
+  // why: bolts through holes, not a clamp, so that the distance can't slip during a bout
+  joint distance = prismatic(one.link, two.mate, same_way: true, limit: -200..175, at: 25 * (distance_step - 8))
+
+  // Two bolts right through both halves, with star nuts that turn by hand
+  joint head_washer_near_joint = fixed(one.bolt_a, head_washer_near.under)
+  joint head_washer_far_joint = fixed(one.bolt_b, head_washer_far.under)
+  joint bolt_near_joint = fixed(head_washer_near.over, bolt_near.seat)
+  joint bolt_far_joint = fixed(head_washer_far.over, bolt_far.seat)
+  joint nut_washer_near_joint = fixed(one.nut_a, nut_washer_near.under)
+  joint nut_washer_far_joint = fixed(one.nut_b, nut_washer_far.under)
+  joint nut_near_joint = fixed(nut_washer_near.over, nut_near.seat)
+  joint nut_far_joint = fixed(nut_washer_far.over, nut_far.seat)
+
+  fit near_thread = threaded(bolt_near, nut_near)
+  fit far_thread = threaded(bolt_far, nut_far)
+}

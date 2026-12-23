@@ -1,0 +1,141 @@
+{
+ "title": "Straps, 800 N sideways",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 6,
+ "body": "one.deck",
+ "dependsOn": [
+  "one.strip_a",
+  "one.strip_b",
+  "one.strip_c",
+  "one.strip_d",
+  "one.bar",
+  "one.strap_axle_right"
+ ],
+ "partMaterial": "Birch plywood",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 3997480588,
+  "yieldWhenRun": 25,
+  "others": "dax2id82166136261:3iv3f,3yi3h,4iv5w,78has,8zznx,bb17z,cie9w,dy1x3,fqvky,fufco,js75e,kld5e,kroi0,ln949,my38c jxrsl p7pnq 5.6 5090000 1164.5 827.8 250.8 5,p1bpw wdrje ueb1j 0.857 5240000 1023.4 827.8 250.8 35.5,q7pe1,skaq5,tp2r7,wswcj,x6cjd iap9r ffyf1 3.64 28400000 126.6 827.8 250.8 60,yvlsk",
+  "touchedWhenRun": [1,1,1,1,1,1,1,1,0,0,0],
+  "ranOn": "dax2id82166136261z 4163575909 3522757419 [0,0,1] 3850093230 17"
+ },
+ "partBox": [
+  [-480,-900,10],
+  [480,185,40]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "damp or knots",
+   "strength": 0.8,
+   "stiffness": 0.9
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Strip 1",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-455,-399],
+    "y": [-880,100]
+   }
+  },
+  {
+   "name": "Strip 2",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-118,-62],
+    "y": [-880,100]
+   }
+  },
+  {
+   "name": "Strip 3",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": [62,118],
+    "y": [-880,100]
+   }
+  },
+  {
+   "name": "Strip 4",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": [399,455],
+    "y": [-880,100]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Low side wheel",
+   "faces": [
+    "body flat [0,0,1] from [-477,-900,40] to [477,182,40] 0t7z-lpm3-98-@c1ly"
+   ],
+   "spot": [-265,-445,40],
+   "newtons": [0,0,-2205]
+  },
+  {
+   "name": "Axle strap, front slot",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "spot": [246,-312,10],
+   "newtons": [0,0,563]
+  },
+  {
+   "name": "Axle strap, back slot",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "spot": [246,-578,10],
+   "newtons": [0,0,563]
+  },
+  {
+   "name": "Bar pressing on the deck edge",
+   "faces": [
+    "body flat [0,0,1] from [-477,-900,40] to [477,182,40] 0t7z-lpm3-98-@c1ly"
+   ],
+   "spot": [453.5,139.4,40],
+   "newtons": [0,0,-984]
+  },
+  {
+   "name": "Inner bar bolt pulling up, right",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "spot": [268.6,69.3,10],
+   "newtons": [0,0,377]
+  },
+  {
+   "name": "Inner bar bolt pulling up, left",
+   "faces": [
+    "body flat [0,0,-1] from [-455,-900,10] to [455,185,10] 0t7z-lpm3-98-@rkz7"
+   ],
+   "spot": [242.6,69.3,10],
+   "newtons": [0,0,377]
+  },
+  {
+   "name": "Weight of the deck and what is on it",
+   "faces": [
+    "body flat [0,0,1] from [-477,-900,40] to [477,182,40] 0t7z-lpm3-98-@c1ly"
+   ],
+   "newtons": [0,0,-190]
+  }
+ ]
+}

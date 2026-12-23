@@ -1,0 +1,17 @@
+partdown 2
+part "T-slot nut" {
+  material "1018 steel"
+  color "#a9afb5"
+  bought
+  designation "M8 T-nut for 40 series extrusion with an 8 mm slot"
+
+  // Sits inside the slot, behind its lips. Up is into the slot
+  // rough: a plain T shape. Bought ones have a spring ball or sloped sides
+  sketch wide_plan on xy(4.6) { wide = rect(22, 14, corner: 1) }
+  wide = extrude(wide_plan, 5.4)
+  sketch neck_plan on xy(1.5) { neck = rect(22, 7.8) }
+  neck = extrude(neck_plan, 5)
+  thread_hole = hole(wide.top, at: [0, 0], thread: "M8")
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

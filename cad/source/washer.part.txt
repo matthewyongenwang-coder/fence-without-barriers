@@ -1,0 +1,18 @@
+partdown 2
+part "Washer" {
+  material "304 stainless"
+  color "#a9afb5"
+  bought
+  designation "ISO 7093 M8 large washer, 24 mm"
+
+  // Spreads the clamping force
+  sketch plan on xy {
+    disc = circle(d: 24)
+    bore = circle(d: 8.4)
+    ring = disc - bore
+  }
+  body = extrude(plan, 2)
+
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame over = place(origin: [0, 0, 2], z: [0, 0, 1], x: [1, 0, 0])
+}

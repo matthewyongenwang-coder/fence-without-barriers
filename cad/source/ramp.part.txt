@@ -1,0 +1,26 @@
+partdown 2
+part "Ramp" {
+  // rough: strength and stiffness are cautious figures for ordinary birch plywood
+  material "Birch plywood" (density: 0.00068 g/mm3, modulus: 6500 MPa, yield: 25 MPa, ultimate: 45 MPa)
+  color "#e6d3ac"
+  made by saw then grind
+
+  param width: length = 880 in 800..880 "Width"
+  param depth: length = 300 in 270..305 "Depth"
+  param thick: length = 12 in 11.5..13 "Plywood thickness"
+  param taper: length = 60 in 50..100 "Tapered length"
+  param toe: length = 3.5 in 3..5 "Front edge thickness"
+
+  // Its underside rests on a wood strip at the back and on the floor in front, and its top meets the top of the deck
+  // why: 1 in 8 overall, with only a small lip in front, so that small wheels roll up. A thinner lip would splinter
+  // rough: 1 in 8 is steep to push up alone, so someone should help
+  // why: the wood strip and the rubber strip are close together, so the board can carry a heavy chair
+  let high = 28
+  let slope = high / (depth - 1)
+  sketch side_view on yz {
+    board = polygon([[-1, high], [0 - depth, 0], [0 - depth, toe], [0 - depth + taper, slope * taper + thick], [-1, high + thick]])
+  }
+  board = extrude(side_view, width, both: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
